@@ -12,5 +12,6 @@ chat_template = ChatPromptTemplate([
 model = ChatOpenAI()
 
 prompt = chat_template.invoke({ 'domain':'IAM', 'topic':'RBAC' } )
+print (prompt)
 result = model.invoke(prompt)
 print(result.content)
