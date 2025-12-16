@@ -1,0 +1,20 @@
+from langchain_openai import ChatOpenAI
+from langchain_core.messages import AIMessage,HumanMessage,SystemMessage
+from dotenv import load_dotenv
+
+load_dotenv()
+model = ChatOpenAI()
+chathistory = [
+    SystemMessage(content="You are an expert langchain programmer")
+]
+
+while True :
+    user_input = input('You: ')
+    chathistory.append(HumanMessage(content=user_input))
+    if(user_input=="exit"):
+        break
+    result = model.invoke(chathistory)
+    chathistory.append(AIMessage(content=result.content))
+    print("AI: ", result.content)
+
+print(chathistory)
