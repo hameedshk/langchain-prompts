@@ -1,5 +1,5 @@
 #Create Virtual Environment
-create python -m venv venv
+python -m venv venv
 
 #Activate Virtual Environment
 venv\Scripts\Activate
